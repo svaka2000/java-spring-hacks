@@ -1,0 +1,65 @@
+### Voting survey: every route of /api/choices
+
+# Option B: one Spring domain serves the page and the API.
+# UI: https://YOUR-NAME.opencodingsociety.com/mvc/choices
+# API: https://YOUR-NAME.opencodingsociety.com/api/choices
+# Spring repo: https://github.com/svaka2000/java-spring-hacks
+# UI source: https://github.com/svaka2000/java-spring-hacks/blob/master/src/main/resources/templates/choices/vote.html
+# My work: the mvc/choices package, choices/vote.html, the survey rules in SecurityConfig, MvcSecurityConfig and
+#   permissions.json, and the tests. I made it from the OCS Spring template and used AI to help write it.
+# UI check: FILL IN after deploying (record 2 showed _ up votes, then _ after voting and reloading).
+#
+# Set baseUrl, testUid and testPassword in .vscode/settings.json, which Git ignores. Never put a password in this file.
+# Run the requests from top to bottom.
+
+@itemId = 2
+
+### 1. Count -> expect 200 and {"count": 5}. Observed: FILL IN
+GET {{baseUrl}}/api/choices/count
+Accept: application/json
+
+### 2. List -> expect 200 and an array of 5 choices. Observed: FILL IN
+GET {{baseUrl}}/api/choices
+Accept: application/json
+
+### 3. One choice, before voting -> expect 200 with id, name, up and down. Observed: FILL IN (up = _, down = _)
+GET {{baseUrl}}/api/choices/{{itemId}}
+Accept: application/json
+
+### 4. An ID that is not there -> expect 404. Observed: FILL IN
+GET {{baseUrl}}/api/choices/99
+Accept: application/json
+
+### 5. Refusal: vote while signed out -> expect 401. Observed: FILL IN
+# Clear REST Client's cookies first (Command Palette > Rest Client: Clear Cookies).
+PUT {{baseUrl}}/api/choices/up/{{itemId}}
+Accept: application/json
+
+### 6. Nothing changed -> expect 200 and the same up as request 3. Observed: FILL IN (up = _)
+GET {{baseUrl}}/api/choices/{{itemId}}
+Accept: application/json
+
+### 7. Sign in with a test account -> expect 200. REST Client keeps the cookie for the next requests.
+POST {{baseUrl}}/authenticate
+Content-Type: application/json
+
+{
+  "uid": "{{testUid}}",
+  "password": "{{testPassword}}"
+}
+
+### 8. Vote up -> expect 200 and up one higher than request 6. Observed: FILL IN (up = _)
+PUT {{baseUrl}}/api/choices/up/{{itemId}}
+Accept: application/json
+
+### 9. Vote down -> expect 200 and down one higher than request 3. Observed: FILL IN (down = _)
+PUT {{baseUrl}}/api/choices/down/{{itemId}}
+Accept: application/json
+
+### 10. Read it back -> expect 200 and the votes from requests 8 and 9. Observed: FILL IN (up = _, down = _)
+GET {{baseUrl}}/api/choices/{{itemId}}
+Accept: application/json
+
+### 11. Vote for an ID that is not there, signed in -> expect 404. Observed: FILL IN
+PUT {{baseUrl}}/api/choices/up/99
+Accept: application/json
