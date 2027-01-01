@@ -107,6 +107,7 @@ public class MvcSecurityConfig {
                 // This permits the DISPATCH TYPE, not a URL: a direct GET /error from outside
                 // arrives as a REQUEST dispatch and is still covered by the rules below.
                 .dispatcherTypeMatchers(DispatcherType.ERROR, DispatcherType.ASYNC).permitAll()
+                .requestMatchers(HttpMethod.GET, "/mvc/choices").permitAll()
                 .requestMatchers("/mvc/person/search/**").authenticated()
                 .requestMatchers(HttpMethod.GET, "/mvc/person/create").permitAll()
                 .requestMatchers(HttpMethod.POST, "/mvc/person/create").permitAll()

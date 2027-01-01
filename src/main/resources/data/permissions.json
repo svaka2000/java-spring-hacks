@@ -16,6 +16,9 @@
     "member_or_sync": ["ROLE_ADMIN", "ROLE_ASSIGNMENT_SYNC", "ROLE_STUDENT", "ROLE_TEACHER", "ROLE_USER"]
   },
   "free": [
+    "GET /api/choices",
+    "GET /api/choices/count",
+    "GET /api/choices/{id}",
     "POST /api/cs-pathway/setup-report/{pairingCode}",
     "GET /api/grades/read-gist/{id}",
     "GET /api/groups/chat/email/unsubscribe",
@@ -42,6 +45,7 @@
     "GET /api/ui-builder/published",
     "GET /api/ui-builder/published/{slug}",
     "POST /authenticate",
+    "GET /mvc/choices",
     "GET /mvc/person/create",
     "POST /mvc/person/create",
     "GET /mvc/person/reset",

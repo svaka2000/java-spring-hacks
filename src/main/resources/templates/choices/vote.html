@@ -1,0 +1,90 @@
+<!DOCTYPE HTML>
+<html xmlns:layout="http://www.w3.org/1999/xhtml" xmlns:th="http://www.w3.org/1999/xhtml"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+    layout:decorate="~{layouts/base}" lang="en">
+
+<th:block layout:fragment="removable-header" th:remove="tag"></th:block>
+
+<th:block layout:fragment="removable-body" th:remove="tag">
+    <main class="container py-4">
+        <h1 class="h3">Which OCS feature should lead Night at the Museum?</h1>
+        <p>Anyone can see the votes. You need to sign in to vote.</p>
+
+        <div id="message" class="alert d-none" role="status"></div>
+        <div id="choices" class="list-group mb-3"></div>
+
+        <button id="reload" type="button" class="btn btn-light">Reload from the server</button>
+        <a class="btn btn-light" th:href="@{/login}" sec:authorize="!isAuthenticated()">Sign in</a>
+    </main>
+</th:block>
+
+<th:block layout:fragment="script" th:remove="tag">
+    <script>
+        const choicesList = document.getElementById('choices');
+        const message = document.getElementById('message');
+
+        function showMessage(text, kind) {
+            message.textContent = text;
+            message.className = `alert alert-${kind}`;
+        }
+
+        // Why the server said no, in words
+        function refusal(status) {
+            if (status === 401) return 'You need to sign in to vote. Nothing was changed.';
+            if (status === 403) return 'Your account is not allowed to vote. Nothing was changed.';
+            if (status === 404) return 'That choice is not there anymore. Nothing was changed.';
+            return `The server could not do that (HTTP ${status}).`;
+        }
+
+        function voteButton(choice, direction) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = direction === 'up' ? 'btn btn-success' : 'btn btn-outline-danger';
+            button.textContent = `${direction === 'up' ? '👍' : '👎'} ${choice[direction]}`;
+            button.setAttribute('aria-label', `Vote ${direction} for ${choice.name}, now ${choice[direction]}`);
+            button.addEventListener('click', () => vote(choice.id, direction));
+            return button;
+        }
+
+        // textContent shows a name as plain text, so a name with HTML in it can't run
+        function row(choice) {
+            const name = document.createElement('span');
+            name.className = 'me-auto';
+            name.textContent = choice.name;
+            const line = document.createElement('div');
+            line.className = 'list-group-item d-flex align-items-center gap-2';
+            line.append(name, voteButton(choice, 'up'), voteButton(choice, 'down'));
+            return line;
+        }
+
+        // Asks the API. Gives back the JSON, or shows what went wrong and gives back null
+        async function ask(url, method) {
+            try {
+                const response = await fetch(url, { method });
+                if (response.ok) return await response.json();
+                showMessage(refusal(response.status), 'danger');
+            } catch (error) {
+                showMessage('The server is not answering. Try again in a minute.', 'danger');
+            }
+            return null;
+        }
+
+        async function loadChoices() {
+            const choices = await ask('/api/choices', 'GET');
+            if (!choices) return;
+            choicesList.replaceChildren(...choices.map(row));
+        }
+
+        async function vote(id, direction) {
+            const saved = await ask(`/api/choices/${direction}/${id}`, 'PUT');
+            if (!saved) return;
+            showMessage(`Saved. ${saved.name} has ${saved.up} up and ${saved.down} down.`, 'success');
+            await loadChoices();
+        }
+
+        document.getElementById('reload').addEventListener('click', loadChoices);
+        loadChoices();
+    </script>
+</th:block>
+
+</html>

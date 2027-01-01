@@ -135,6 +135,8 @@ public class SecurityConfig {
                         // ========== PUBLIC API ENDPOINTS ==========
                         // Jokes is the public demo and smoke-test API: list, like and jeer need no account
                         .requestMatchers("/api/jokes/**").permitAll()
+                        // Voting survey: anyone can read it. A vote is a PUT, so the /api/** rule at the end asks for a login
+                        .requestMatchers(HttpMethod.GET, "/api/choices", "/api/choices/**").permitAll()
                         // Pause Menu: reading is public; saving a score needs a signed-in account; deleting is Admin only
                         .requestMatchers(HttpMethod.POST,
                                 "/api/pausemenu/score", "/api/pausemenu/score/",
@@ -350,6 +352,7 @@ public class SecurityConfig {
         policy.put("POST /api/toolchain/sessions/*/results", "permitAll");
         policy.put("GET /api/jarvis/schedule", "permitAll");
         policy.put("/api/jokes/**", "permitAll");
+        policy.put("GET /api/choices/**", "permitAll");
         policy.put("DELETE /api/pausemenu/**", "ROLE_ADMIN");
         policy.put("/api/pausemenu/**", "permitAll");
         policy.put("/api/leaderboard/**", "permitAll");
