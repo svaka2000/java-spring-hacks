@@ -17,7 +17,7 @@
         <!-- Thymeleaf 3 -->
         <org.thymeleaf-version>3.1.8.RELEASE</org.thymeleaf-version>
         <org.thymeleaf.extras.springsecurity-version>3.1.8.RELEASE</org.thymeleaf.extras.springsecurity-version>
-        <nz.net.ultraq.thymeleaflayout-version>3.3.0</nz.net.ultraq.thymeleaflayout-version>
+        <nz.net.ultraq.thymeleaflayout-version>4.0.1</nz.net.ultraq.thymeleaflayout-version>
         <thymeleaf-extras-java8time-version>3.0.4.RELEASE</thymeleaf-extras-java8time-version>
     </properties>
 
