@@ -370,6 +370,7 @@ public class SecurityConfig {
         configuration.setAllowCredentials(true);
         configuration.addAllowedOriginPattern("https://*.opencodingsociety.com");
         configuration.addAllowedOriginPattern("https://open-coding-society.github.io");
+        configuration.addAllowedOriginPattern("https://svaka2000.github.io"); // my Business Kit site
         configuration.addAllowedOriginPattern("http://127.0.0.1:4500");
         configuration.addAllowedOriginPattern("http://127.0.0.1:4599");
         configuration.addAllowedOriginPattern("http://127.0.0.1:4600");
